@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a problem with flisk-person-crud-example
+body:
+  - type: input
+    id: detail-1
+    attributes:
+      label: "Endpoint and HTTP method"
+    validations:
+      required: true
+  - type: input
+    id: detail-2
+    attributes:
+      label: "Request body (remove credentials and personal data)"
+    validations:
+      required: true
+  - type: textarea
+    id: detail-3
+    attributes:
+      label: "Response status and body (redacted)"
+    validations:
+      required: true
