@@ -1,12 +1,17 @@
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import express, { type Express } from "express";
+import type { ObjectId } from "mongodb";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import type { Person } from "../src/person";
 
 vi.mock("amqplib", () => ({
 	default: {
 		connect: async () => ({
-			createChannel: async () => ({ assertQueue: async () => {} }),
+			createChannel: async () => ({
+				assertQueue: async () => {},
+				sendToQueue: () => true,
+			}),
 			on: () => {},
 		}),
 	},
@@ -14,19 +19,60 @@ vi.mock("amqplib", () => ({
 
 vi.mock("ioredis", () => ({
 	Redis: class {
+		private cache = new Map<string, string>();
 		on() {}
+		async get(key: string) {
+			return this.cache.get(key) ?? null;
+		}
+		async set(key: string, value: string) {
+			this.cache.set(key, value);
+		}
+		async del(key: string) {
+			return Number(this.cache.delete(key));
+		}
 	},
 }));
 
-vi.mock("mongodb", async (importOriginal) => ({
-	...(await importOriginal<typeof import("mongodb")>()),
-	MongoClient: class {
-		db() {
-			return { collection: () => ({}) };
-		}
-		async connect() {}
-	},
-}));
+vi.mock("mongodb", async (importOriginal) => {
+	const mongodb = await importOriginal<typeof import("mongodb")>();
+	const records = new Map<string, Person & { _id: ObjectId }>();
+	return {
+		...mongodb,
+		MongoClient: class {
+			db() {
+				return {
+					collection: () => ({
+						find: () => ({
+							sort: () => ({ toArray: async () => [...records.values()] }),
+						}),
+						insertOne: async (person: Person) => {
+							const _id = new mongodb.ObjectId();
+							records.set(_id.toHexString(), { ...person, _id });
+							return { insertedId: _id };
+						},
+						findOneAndReplace: async (
+							{ _id }: { _id: ObjectId },
+							person: Person,
+						) => {
+							const key = _id.toHexString();
+							if (!records.has(key)) return null;
+							const updated = { ...person, _id };
+							records.set(key, updated);
+							return updated;
+						},
+						findOneAndDelete: async ({ _id }: { _id: ObjectId }) => {
+							const key = _id.toHexString();
+							const previous = records.get(key);
+							records.delete(key);
+							return previous ?? null;
+						},
+					}),
+				};
+			}
+			async connect() {}
+		},
+	};
+});
 
 let server: Server;
 let baseUrl: string;
@@ -64,6 +110,33 @@ function putBody(body: object): RequestInit {
 		body: JSON.stringify(body),
 	};
 }
+
+it("invalidates the cached list after create, update, and delete", async () => {
+	const listUrl = `${baseUrl}/persons`;
+	const expectList = async (cache: "HIT" | "MISS", people: object[]) => {
+		const response = await fetch(listUrl);
+		expect(response.status).toBe(200);
+		expect(response.headers.get("X-Cache")).toBe(cache);
+		expect(await response.json()).toEqual(people);
+	};
+	await expectList("MISS", []);
+	await expectList("HIT", []);
+	const person = { name: "Ada", email: "ada@example.com" };
+	const post = await fetch(listUrl, { ...putBody(person), method: "POST" });
+	expect(post.status).toBe(201);
+	const { _id } = (await post.json()) as { _id: string };
+	await expectList("MISS", [{ ...person, _id }]);
+	await expectList("HIT", [{ ...person, _id }]);
+	const updated = { ...person, name: "Ada Lovelace" };
+	const itemUrl = `${listUrl}/${_id}`;
+	const put = await fetch(itemUrl, putBody(updated));
+	expect(put.status).toBe(200);
+	await expectList("MISS", [{ ...updated, _id }]);
+	await expectList("HIT", [{ ...updated, _id }]);
+	const remove = await fetch(itemUrl, { method: "DELETE" });
+	expect(remove.status).toBe(204);
+	await expectList("MISS", []);
+});
 
 describe("person item route IDs", () => {
 	it.each(["GET", "PUT", "DELETE"])(
