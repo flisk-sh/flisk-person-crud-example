@@ -13,7 +13,7 @@
 	"dependencies": {
 		"amqplib": "^0.10.9",
 		"express": "^5.1.0",
-		"ioredis": "^5.11.1",
+		"ioredis": "^6.1.0",
 		"mongodb": "^6.21.0"
 	},
 	"devDependencies": {
