@@ -198,8 +198,8 @@ const port = Number(process.env.PORT || 3000);
 
 // Bind beyond loopback: Traefik reaches the container over the Docker network.
 app.listen(port, "0.0.0.0", () => {
-	console.log("\n🚀 person-api running on http://localhost:" + port);
-	console.log("📊 Health check: http://localhost:" + port + "/health\n");
+	console.log(`\n🚀 person-api running on http://localhost:${port}`);
+	console.log(`📊 Health check: http://localhost:${port}/health\n`);
 });
 
 void connectWithRetry("mongo", () => mongo.connect().then(() => undefined));
