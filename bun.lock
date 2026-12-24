@@ -5,7 +5,7 @@
     "": {
       "name": "flisk-person-crud-example",
       "devDependencies": {
-        "@flisk-sh/flisk": "1.4.82",
+        "@flisk-sh/flisk": "1.4.86",
       },
     },
     "services/people/person-api": {
@@ -86,7 +86,7 @@
 
     "@biomejs/cli-win32-x64": ["@biomejs/cli-win32-x64@2.6.11", "", { "os": "win32", "cpu": "x64" }, "sha512-437Nx3EftvyX0c6HwOPmtehmgjLR5sROsNEilp7sb+6rUmYPTjItsC6AG+Cuhp/xbgi0deMQ9+lyo1CKvxwHJQ=="],
 
-    "@flisk-sh/flisk": ["@flisk-sh/flisk@1.4.82", "", { "dependencies": { "commander": "^15.0.0" }, "bin": { "flisk": "cli/bin/flisk.js" } }, "sha512-CEJilOgCc3UbTDaSzwgyq+q5VlhOK65MLa2YhwFb1/uGPp7bgBKK2uMx4LKZ9DDgGR/zlPn5keFaqDaSsS88hg=="],
+    "@flisk-sh/flisk": ["@flisk-sh/flisk@1.4.86", "", { "dependencies": { "commander": "^15.0.0" }, "bin": { "flisk": "cli/bin/flisk.js" } }, "sha512-KT9Wawi0cKv66apE46xRvj9tI1Oqexkyf5E4mmiV1VSRdSlqPQqwpVhJm5kVctTosojJ+daAtGdXncvDq7kziA=="],
 
     "@ioredis/commands": ["@ioredis/commands@2.4.0", "", {}, "sha512-fyu7ZM5RvtsYZ3pz4DFlPqSGB3aoVD9ir0vL6/TLtRo8EMuC7f0Z+qGBskDkUL/gJs5fzelxityZAfNNUCrVrQ=="],
 
