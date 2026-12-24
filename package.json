@@ -14,6 +14,6 @@
     "flisk:up": "flisk up"
   },
   "devDependencies": {
-    "@flisk-sh/flisk": "1.4.82"
+    "@flisk-sh/flisk": "1.4.86"
   }
 }
