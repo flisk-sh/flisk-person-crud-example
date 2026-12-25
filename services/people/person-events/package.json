@@ -12,7 +12,7 @@
 		"lint:fix": "biome check . --write"
 	},
 	"dependencies": {
-		"hono": "^4.13.23",
+		"hono": "^5.0.5",
 		"amqplib": "^2.4.4"
 	},
 	"devDependencies": {
