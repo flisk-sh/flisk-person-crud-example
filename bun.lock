@@ -12,7 +12,7 @@
       "name": "@project/person-api",
       "version": "0.0.1",
       "dependencies": {
-        "amqplib": "^2.4.4",
+        "amqplib": "^2.4.5",
         "express": "^5.1.0",
         "ioredis": "^6.2.0",
         "mongodb": "^7.9.0",
@@ -50,7 +50,7 @@
       "name": "@project/person-events",
       "version": "0.0.1",
       "dependencies": {
-        "amqplib": "^2.4.4",
+        "amqplib": "^2.4.5",
         "hono": "^5.0.5",
       },
       "devDependencies": {
@@ -228,7 +228,7 @@
 
     "accepts": ["accepts@2.0.0", "", { "dependencies": { "mime-types": "^3.0.0", "negotiator": "^1.0.0" } }, "sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng=="],
 
-    "amqplib": ["amqplib@2.4.4", "", {}, "sha512-IY11nvnVG1rGFqWt6Wb6HST5DjEF0lkstjqonhyfVFn4ASsQwcAqPUdgP0lpCxHRYU8w+BaVz8ZCqkxrhrnI4Q=="],
+    "amqplib": ["amqplib@2.4.5", "", {}, "sha512-AlwqUug9rpP4BG2lHETDUVS6J5VDyUPUeRWkJA7NVuKu7QGKFYFs3/U0ztYoSq2RYn3sq45M7z1/9vxGg8HXPA=="],
 
     "assertion-error": ["assertion-error@2.0.1", "", {}, "sha512-Izi8RQcffqCeNVgFigKli1ssklIbpHnCYc6AknXGYoB6grJqyeby7jv12JUQgmTAnIDnbck1uxksT4dzN3PWBA=="],
 
