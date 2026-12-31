@@ -4,6 +4,26 @@ Thank you for your interest in contributing! This document details repository st
 
 Please note that this project is released with a [Code of Conduct](CODE_OF_CONDUCT.md). By participating in this project you agree to abide by its terms.
 
+## Set up and run checks
+
+Install Bun and Git. Fork this repository on GitHub, then clone your fork. Replace `YOUR_GITHUB_LOGIN` with your GitHub username.
+
+```sh
+git clone https://github.com/YOUR_GITHUB_LOGIN/flisk-person-crud-example.git
+cd flisk-person-crud-example
+bun install --frozen-lockfile
+bun test ./test
+```
+
+The repository smoke tests check the README and package metadata. They run without starting the stack. For changes that affect a running service, install Docker and Tilt and follow [Run it](README.md#run-it) to try the stack.
+
+## Submit a change
+
+1. Create a branch from an up-to-date `main` with `git switch -c fix/short-description`.
+2. Make the change and rerun `bun test ./test`.
+3. Use a conventional commit subject, as in the repository history. For example, run `git commit -s -m "docs: clarify local setup"` after staging your changes.
+4. Push the branch to your fork and open a pull request against `flisk-sh/flisk-person-crud-example:main`. Describe the change, list the checks you ran, and link the issue if there is one.
+
 ---
 
 ## Repository Topics
