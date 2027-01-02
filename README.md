@@ -69,7 +69,7 @@ services/people/
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines and repository standards.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, checks, and how to submit a pull request.
 
 ## License
 
